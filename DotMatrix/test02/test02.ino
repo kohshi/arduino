@@ -24,7 +24,8 @@ void loop() {
   int cathodeNo = cathodes[count >> 3];
   digitalWrite(anodeNo, HIGH);
   digitalWrite(cathodeNo, LOW);
-  delayMicroseconds(10000);
+  //delayMicroseconds(10000);// must be less than 16383
+  delay(10);
   digitalWrite(anodeNo, LOW);
   digitalWrite(cathodeNo, HIGH);
 
