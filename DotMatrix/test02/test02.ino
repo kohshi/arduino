@@ -20,8 +20,8 @@ void loop() {
   //digitalWrite(cathodes[2], LOW);
   //digitalWrite(9, HIGH);// pin13
   //digitalWrite(4, LOW);// pin8
-  int anodeNo   = anodes[count % 8];
-  int cathodeNo = cathodes[count / 8];
+  int anodeNo   = anodes[count & 7];
+  int cathodeNo = cathodes[count >> 3];
   digitalWrite(anodeNo, HIGH);
   digitalWrite(cathodeNo, LOW);
   delayMicroseconds(10000);
