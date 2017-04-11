@@ -16,18 +16,23 @@ void setup() {
 }
 
 void loop() {
-  reset();
   //digitalWrite(anodes[0], HIGH);
   //digitalWrite(cathodes[2], LOW);
   //digitalWrite(9, HIGH);// pin13
   //digitalWrite(4, LOW);// pin8
-  digitalWrite(anodes[count % 8], HIGH);
-  digitalWrite(cathodes[count / 8], LOW);
+  int anodeNo   = anodes[count % 8];
+  int cathodeNo = cathodes[count / 8];
+  digitalWrite(anodeNo, HIGH);
+  digitalWrite(cathodeNo, LOW);
+  delayMicroseconds(10000);
+  digitalWrite(anodeNo, LOW);
+  digitalWrite(cathodeNo, HIGH);
+
+  // update count for next loop
   count++;
   if(count >= 64){
     count = 0;
   }
-  delay(10);
 }
 
 void reset(){
@@ -37,4 +42,3 @@ void reset(){
     digitalWrite(cathodes[i], HIGH);
   }
 }
-
