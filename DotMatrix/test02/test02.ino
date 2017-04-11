@@ -24,7 +24,7 @@ void loop() {
   digitalWrite(anodes[count % 8], HIGH);
   digitalWrite(cathodes[count / 8], LOW);
   count++;
-  if(count >= 63){
+  if(count >= 64){
     count = 0;
   }
   delay(10);
